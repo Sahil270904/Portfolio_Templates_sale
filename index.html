@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sahil — Creative Developer &amp; Interface Designer</title>
+<meta name="description" content="Sahil is a creative developer and interface designer crafting calm, tactile digital products. Explore the portfolio inside a hand-turnable 3D book." />
+<meta name="theme-color" content="#F4EEE3" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2328453B'/%3E%3Cpath d='M20 40c8 0 8-16 16-16s8 8 8 8' stroke='%23E4C188' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='24' r='3' fill='%23E4C188'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Instrument+Sans:ital,wght@0,400..700;1,400..600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<canvas id="swarm" aria-hidden="true"></canvas>
+<div class="aura" id="aura" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="cursor" id="cursor" aria-hidden="true">
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"><span class="cursor-label">view</span></div>
+</div>
+
+<div class="scroll-progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<nav class="rail" aria-label="Section navigation">
+  <a href="#top" data-rail="top" aria-label="Top"><i></i><span>Intro</span></a>
+  <a href="#about" data-rail="about" aria-label="About"><i></i><span>About</span></a>
+  <a href="#work" data-rail="work" aria-label="Work"><i></i><span>Work</span></a>
+  <a href="#book" data-rail="book" aria-label="Portfolio book"><i></i><span>Book</span></a>
+  <a href="#contact" data-rail="contact" aria-label="Contact"><i></i><span>Contact</span></a>
+</nav>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Sahil — home">
+    <span class="brand-mark">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 21c5 0 5-10 10-10s5 5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="7" cy="11" r="2" fill="currentColor"/></svg>
+    </span>
+    <span class="brand-name">Sahil</span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#book">Book</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="icon-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Enable sound effects" title="Sound off">
+      <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h3l5 4V5L7 9H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h3l5 4V5L7 9H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <a class="btn btn-sm" href="#contact" data-magnet>
+      <span>Let's talk</span>
+      <svg class="btn-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="status-chip reveal">
+          <span class="pulse"></span>
+          <span>Open for select projects this year</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="line"><span class="word">I&nbsp;make</span> <span class="word">the</span> <span class="word">web</span></span>
+          <span class="line"><span class="word">feel</span> <span class="word accent">tactile.</span></span>
+        </h1>
+        <p class="hero-sub reveal">
+          I'm <strong>Sahil</strong> — a creative developer and interface designer
+          building calm, playful products with an almost unreasonable
+          love for the small details.
+        </p>
+        <div class="hero-cta reveal">
+          <a class="btn" href="#work" data-magnet>
+            <span>See my work</span>
+            <svg class="btn-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#book" data-magnet>
+            <span>Open the book</span>
+            <svg class="btn-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <div class="hero-meta reveal">
+          <span>Bengaluru, India</span><span class="dotsep">/</span><span>Five years of interfaces</span>
+        </div>
+      </div>
+
+      <div class="hero-art" data-tilt data-tilt-max="9">
+        <div class="hero-art-inner">
+          <div class="blob b1"></div>
+          <div class="blob b2"></div>
+          <div class="sticker s-project" aria-hidden="true">24<br><small>projects</small></div>
+          <div class="sticker s-avail" aria-hidden="true">✦<br><small>open for work</small></div>
+          <div class="postcard" data-depth="38">
+            <div class="tape"></div>
+            <svg class="postcard-art" viewBox="0 0 400 480" role="img" aria-label="Illustration of a full moon over snowy hills and pine trees">
+              <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#F0F4EE"/><stop offset="1" stop-color="#D7E3E0"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="480" fill="url(#sky)"/>
+              <circle cx="268" cy="142" r="64" fill="#E9D6A6"/>
+              <circle cx="268" cy="142" r="48" fill="#F5E9C8"/>
+              <g fill="#8FA9A4" opacity=".55">
+                <circle cx="76" cy="70" r="2"/><circle cx="152" cy="112" r="1.5"/><circle cx="332" cy="58" r="1.8"/>
+                <circle cx="208" cy="44" r="1.4"/><circle cx="356" cy="184" r="1.6"/><circle cx="42" cy="150" r="1.4"/>
+              </g>
+              <path d="M0 306c62-44 122-44 182-12s128 28 218-8v194H0Z" fill="#C4D7D2"/>
+              <path d="M0 360c70-40 140-30 200 2s140 26 200-10v128H0Z" fill="#86AAA0"/>
+              <path d="M0 414c80-28 150-22 220 6s130 12 180-8v68H0Z" fill="#4C7069"/>
+              <g fill="#2C4945">
+                <path d="M34 452l30-70 30 70z"/><path d="M34 492l30-64 30 64z"/>
+                <path d="M306 466l26-62 26 62z"/><path d="M306 502l26-56 26 56z"/>
+                <path d="M212 492l18-44 18 44z"/>
+              </g>
+              <g fill="#F8FBF7" opacity=".85">
+                <circle cx="118" cy="204" r="2.2"/><circle cx="196" cy="152" r="1.6"/><circle cx="84" cy="262" r="1.4"/>
+                <circle cx="332" cy="232" r="1.8"/><circle cx="248" cy="252" r="1.3"/><circle cx="158" cy="300" r="1.5"/>
+              </g>
+            </svg>
+            <div class="postcard-cap">
+              <span class="mono">fig. 01</span>
+              <span>The quiet places</span>
+            </div>
+          </div>
+          <div class="mini-card" data-depth="64">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6z" fill="currentColor"/></svg>
+            <div><strong>Design meets code</strong><span>one person, both halves</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-hint" aria-hidden="true">
+      <span>scroll</span>
+      <span class="scroll-line"><i></i></span>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>HTML</span><b>✦</b><span>CSS</span><b>✦</b><span>JavaScript</span><b>✦</b><span>React</span><b>✦</b><span>TypeScript</span><b>✦</b><span>WebGL</span><b>✦</b><span>GSAP</span><b>✦</b><span>Figma</span><b>✦</b><span>Motion</span><b>✦</b><span>Accessibility</span><b>✦</b><span>Design systems</span><b>✦</b>
+    </div>
+  </div>
+
+  <section class="section about" id="about">
+    <div class="section-head">
+      <span class="kicker">A little about me</span>
+      <h2 class="section-title">Equal parts <em>studio</em> and <em>workshop</em>.</h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-art reveal" data-tilt data-tilt-max="8">
+        <div class="polaroid">
+          <div class="tape tape-1"></div>
+          <div class="portrait">
+            <svg viewBox="0 0 360 420" role="img" aria-label="Illustration of a full moon over snowy hills and pines">
+              <rect width="360" height="420" fill="#EDF1EC"/>
+              <circle cx="180" cy="148" r="78" fill="#E9D6A6"/>
+              <circle cx="180" cy="148" r="56" fill="#F5E9C8"/>
+              <g fill="#8FA9A4" opacity=".5">
+                <circle cx="64" cy="66" r="2.4"/><circle cx="300" cy="52" r="2"/><circle cx="286" cy="104" r="1.6"/>
+                <circle cx="108" cy="120" r="1.5"/><circle cx="52" cy="182" r="1.6"/>
+              </g>
+              <path d="M0 264c55-42 105-42 160-10s125 26 200-14v180H0Z" fill="#C8DAD5"/>
+              <path d="M0 320c60-32 120-24 180 8s120 18 180-16v108H0Z" fill="#8FB1A7"/>
+              <path d="M0 372c70-22 130-12 190 10s110 8 170-10v48H0Z" fill="#3E615A"/>
+              <g fill="#2C4945">
+                <path d="M18 404l22-52 22 52z"/><path d="M18 432l22-46 22 46z"/>
+                <path d="M286 414l18-44 18 44z"/><path d="M286 442l18-38 18 38z"/>
+                <path d="M244 434l14-34 14 34z"/>
+              </g>
+              <g fill="#F8FBF7" opacity=".9">
+                <circle cx="96" cy="228" r="2"/><circle cx="268" cy="214" r="1.6"/><circle cx="212" cy="266" r="1.4"/>
+              </g>
+            </svg>
+          </div>
+          <p class="polaroid-cap">me, on a slow Sunday <span>✦</span></p>
+        </div>
+        <div class="about-stamp" aria-hidden="true">Est.<br>2020</div>
+      </div>
+
+      <div class="about-copy">
+        <p class="lede reveal">I sit in the seam between design and engineering — close enough to the pixels to care, close enough to the code to ship.</p>
+        <p class="reveal">My favourite work lives where <strong>clarity meets delight</strong>: interfaces that feel obvious on first use and quietly magical on the tenth. I care about type that breathes, motion that means something, and the tiny easing curve nobody notices but everybody feels.</p>
+        <p class="reveal">Away from the screen you'll find me arranging plants that don't need me, collecting paper textures, and trying to make the perfect cup of chai.</p>
+
+        <div class="stats" role="list">
+          <div class="stat reveal" role="listitem"><span class="stat-num" data-count="24">0</span><span class="stat-label">Projects shipped</span></div>
+          <div class="stat reveal" role="listitem"><span class="stat-num" data-count="5">0</span><span class="stat-label">Years crafting</span></div>
+          <div class="stat reveal" role="listitem"><span class="stat-num" data-count="12">0</span><span class="stat-label">Happy clients</span></div>
+          <div class="stat reveal" role="listitem"><span class="stat-num" data-count="3" data-suffix="×">0</span><span class="stat-label">Awards &amp; features</span></div>
+        </div>
+
+        <div class="currently reveal">
+          <span class="mono">Currently</span>
+          <ul>
+            <li><b>Reading</b> The Design of Everyday Things</li>
+            <li><b>Listening</b> Nils Frahm, on repeat</li>
+            <li><b>Building</b> a tiny book-making tool</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section work" id="work">
+    <div class="section-head">
+      <span class="kicker">Selected work</span>
+      <h2 class="section-title">Things I've <em>made</em> lately.</h2>
+      <p class="section-sub">Four projects that show how I think — strategy, interface, and the last ten percent that makes it feel finished.</p>
+    </div>
+
+    <div class="work-grid">
+      <article class="project reveal" data-tilt data-tilt-max="7" data-cursor="view">
+        <a class="project-link" href="#book" aria-label="Fern — plant care companion. Open in the portfolio book.">
+          <div class="project-art">
+            <svg viewBox="0 0 400 300" aria-hidden="true">
+              <rect width="400" height="300" fill="#E1EBE7"/>
+              <circle cx="300" cy="90" r="70" fill="#C6D9D7"/>
+              <g fill="none" stroke="#2F5A50" stroke-width="3" stroke-linecap="round">
+                <path d="M150 250c0-70 20-120 60-150"/>
+                <path d="M170 210c-22-8-32-28-30-52 22 4 34 22 30 52z" fill="#4B7A6B" stroke="none"/>
+                <path d="M186 178c-4-26 6-44 26-54 4 26-6 44-26 54z" fill="#3C675C" stroke="none"/>
+                <path d="M198 146c22-8 32-26 30-50-22 4-34 22-30 50z" fill="#6E9A86" stroke="none"/>
+                <path d="M168 236c24-2 40 8 46 30-24 4-40-6-46-30z" fill="#8FB3A2" stroke="none"/>
+              </g>
+              <rect x="128" y="248" width="76" height="34" rx="10" fill="#B98A6A"/>
+              <rect x="120" y="276" width="92" height="12" rx="6" fill="#A0704F"/>
+            </svg>
+            <span class="art-badge">App · 2025</span>
+          </div>
+          <div class="project-body">
+            <div class="project-topline"><span class="mono">01 / 04</span><span class="mono">Product design</span></div>
+            <h3>Fern <span class="arrow">↗</span></h3>
+            <p>A plant-care companion that turns watering into a gentle ritual — 40k plants kept alive in its first year.</p>
+            <div class="chips"><span>Figma</span><span>React</span><span>Motion</span></div>
+          </div>
+        </a>
+      </article>
+
+      <article class="project reveal" data-tilt data-tilt-max="7" data-cursor="view">
+        <a class="project-link" href="#book" aria-label="Lo-fi Library — a generative reading room. Open in the portfolio book.">
+          <div class="project-art">
+            <svg viewBox="0 0 400 300" aria-hidden="true">
+              <rect width="400" height="300" fill="#E7E9F1"/>
+              <circle cx="120" cy="96" r="54" fill="#C3C9DE"/>
+              <g fill="none" stroke="#7C88A4" stroke-width="2">
+                <path d="M0 220h400M0 236h400M0 252h400"/>
+              </g>
+              <g fill="#4C5A78">
+                <rect x="250" y="120" width="12" height="100" rx="4"/>
+                <rect x="268" y="112" width="12" height="108" rx="4"/>
+                <rect x="286" y="128" width="12" height="92" rx="4"/>
+              </g>
+              <path d="M60 200c30-24 56-24 86 0v44c-30-24-56-24-86 0z" fill="#FAF4E5" stroke="#A9B3CB" stroke-width="2"/>
+              <path d="M146 200c30-24 56-24 86 0v44c-30-24-56-24-86 0z" fill="#F4F1F7" stroke="#A9B3CB" stroke-width="2"/>
+            </svg>
+            <span class="art-badge">Web · 2024</span>
+          </div>
+          <div class="project-body">
+            <div class="project-topline"><span class="mono">02 / 04</span><span class="mono">Creative dev</span></div>
+            <h3>Lo-fi Library <span class="arrow">↗</span></h3>
+            <p>A generative reading room pairing ambient soundscapes with public-domain texts. Eleven minutes average dwell time.</p>
+            <div class="chips"><span>Web Audio</span><span>Canvas</span><span>TypeScript</span></div>
+          </div>
+        </a>
+      </article>
+
+      <article class="project reveal" data-tilt data-tilt-max="7" data-cursor="view">
+        <a class="project-link" href="#book" aria-label="Tidewave — analytics for small studios. Open in the portfolio book.">
+          <div class="project-art">
+            <svg viewBox="0 0 400 300" aria-hidden="true">
+              <rect width="400" height="300" fill="#DEEAEE"/>
+              <path d="M0 190c50-30 100-30 150 0s100 30 150 0 100-20 100-20v130H0Z" fill="#A9C9D4"/>
+              <path d="M0 220c50-24 100-24 150 0s100 24 150 0 100-16 100-16v96H0Z" fill="#6E9BA8"/>
+              <rect x="70" y="70" width="150" height="90" rx="12" fill="#FAF4E5"/>
+              <g fill="#2F5560"><rect x="86" y="126" width="16" height="20" rx="4"/><rect x="110" y="110" width="16" height="36" rx="4"/><rect x="134" y="96" width="16" height="50" rx="4"/><rect x="158" y="118" width="16" height="28" rx="4"/><rect x="182" y="86" width="16" height="60" rx="4"/></g>
+              <circle cx="300" cy="86" r="34" fill="#B98A6A"/>
+            </svg>
+            <span class="art-badge">SaaS · 2024</span>
+          </div>
+          <div class="project-body">
+            <div class="project-topline"><span class="mono">03 / 04</span><span class="mono">Design system</span></div>
+            <h3>Tidewave <span class="arrow">↗</span></h3>
+            <p>Analytics for small creative studios, rebuilt around one human question: how did this week actually feel?</p>
+            <div class="chips"><span>Vue</span><span>D3</span><span>Tokens</span></div>
+          </div>
+        </a>
+      </article>
+
+      <article class="project reveal" data-tilt data-tilt-max="7" data-cursor="view">
+        <a class="project-link" href="#book" aria-label="Paper Planes — a storytelling tool for kids. Open in the portfolio book.">
+          <div class="project-art">
+            <svg viewBox="0 0 400 300" aria-hidden="true">
+              <rect width="400" height="300" fill="#F0E7D8"/>
+              <circle cx="90" cy="220" r="80" fill="#E3C9A8"/>
+              <path d="M250 70l80 40-96 22 16-62z" fill="#B98A6A"/>
+              <path d="M250 70l-10 64 26-24 6-34z" fill="#A0704F"/>
+              <path d="M120 120c40-20 90-10 120 20" fill="none" stroke="#B08D6E" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 12"/>
+              <path d="M60 60c30 10 40 30 30 60" fill="none" stroke="#B08D6E" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 12"/>
+            </svg>
+            <span class="art-badge">Tool · 2023</span>
+          </div>
+          <div class="project-body">
+            <div class="project-topline"><span class="mono">04 / 04</span><span class="mono">Interaction</span></div>
+            <h3>Paper Planes <span class="arrow">↗</span></h3>
+            <p>A storytelling toy for kids where every word you write becomes a foldable paper plane you can fly.</p>
+            <div class="chips"><span>WebGL</span><span>Speech</span><span>Play</span></div>
+          </div>
+        </a>
+      </article>
+    </div>
+
+    <a class="work-more reveal" href="#book" data-magnet>More inside the book <span class="arrow">→</span></a>
+  </section>
+
+  <section class="book-section" id="book">
+    <canvas class="frost" id="frost" aria-hidden="true"></canvas>
+    <div class="book-glow" id="bookGlow" aria-hidden="true"></div>
+    <div class="book-head">
+      <span class="kicker">The portfolio book</span>
+      <h2 class="section-title">Flip through <em>my story</em>.</h2>
+      <p class="section-sub">Fourteen hand-set pages: the work, the résumé, the small things between. Turn a page with a click, a swipe, or the arrow keys.</p>
+    </div>
+
+    <div class="book-stage">
+      <div class="book-halo" aria-hidden="true"></div>
+
+      <div class="scene" id="scene">
+        <div class="book closed" id="portfolioBook" data-state="closed" role="group" aria-label="Interactive portfolio book">
+          <div class="book-shadow" aria-hidden="true"></div>
+          <div class="book-block left" aria-hidden="true"></div>
+          <div class="book-block right" aria-hidden="true"></div>
+
+          <div class="leaf" data-leaf="0">
+            <div class="face front cover-face" data-page="0">
+              <div class="cover">
+                <div class="cover-frame">
+                  <div class="cover-top"><span class="mono">Portfolio</span><span class="mono">Vol. 01</span></div>
+                  <div class="cover-art" aria-hidden="true">
+                    <svg viewBox="0 0 200 170">
+                      <g fill="#E3CB93" opacity=".75">
+                        <circle cx="26" cy="24" r="1.1"/><circle cx="54" cy="12" r=".9"/><circle cx="88" cy="22" r="1"/>
+                        <circle cx="174" cy="26" r="1"/><circle cx="150" cy="16" r=".8"/><circle cx="18" cy="54" r=".8"/>
+                        <circle cx="186" cy="62" r=".9"/>
+                      </g>
+                      <path d="M164 38l1.7 4.8 4.8 1.7-4.8 1.7-1.7 4.8-1.7-4.8-4.8-1.7 4.8-1.7z" fill="#E3CB93" opacity=".9"/>
+                      <circle cx="130" cy="46" r="21" fill="none" stroke="#E3CB93" stroke-width="1"/>
+                      <circle cx="130" cy="46" r="14" fill="#E3CB93" opacity=".15"/>
+                      <g fill="#0D2725" stroke="#E3CB93" stroke-width=".85" stroke-linejoin="round">
+                        <path d="M60 120V101h5v-4l4.5-9 4.5 9v4h5v19z"/>
+                        <path d="M84 120V106h4v-4l3.5-7 3.5 7v4h4v14z"/>
+                        <path d="M105 120V111h14v9z"/>
+                      </g>
+                      <g fill="#E3CB93">
+                        <rect x="68" y="107" width="2.2" height="4" opacity=".9"/>
+                        <rect x="75" y="107" width="2.2" height="4" opacity=".55"/>
+                        <rect x="91" y="110" width="2" height="3.4" opacity=".85"/>
+                        <rect x="112" y="114" width="5" height="2.2" opacity=".5"/>
+                      </g>
+                      <g fill="#0D2725" stroke="#E3CB93" stroke-width=".85" stroke-linejoin="round">
+                        <path d="M26 130l12-25 12 25z"/>
+                        <path d="M34 122l4-11 4 11"/>
+                        <path d="M150 130l12-25 12 25z"/>
+                        <path d="M158 122l4-11 4 11"/>
+                      </g>
+                      <g fill="#F2EDDD" opacity=".85">
+                        <circle cx="48" cy="86" r="1.1"/><circle cx="96" cy="70" r=".9"/><circle cx="120" cy="96" r="1"/>
+                        <circle cx="160" cy="84" r=".8"/><circle cx="70" cy="58" r=".8"/><circle cx="178" cy="108" r=".9"/>
+                        <circle cx="38" cy="104" r=".8"/>
+                      </g>
+                      <path d="M0 132c26-7 44-3 64 4s42 7 66 0 46-7 70-2" fill="none" stroke="#E3CB93" stroke-width="1" opacity=".5"/>
+                      <path d="M0 146c30-7 48-1 70 6s46 7 72-2 40-7 58-2" fill="none" stroke="#E3CB93" stroke-width="1" opacity=".28"/>
+                    </svg>
+                  </div>
+                  <h2 class="cover-title">Sahil</h2>
+                  <p class="cover-sub">A small book of<br>quietly bold work</p>
+                  <div class="cover-rule"></div>
+                  <div class="cover-foot"><span class="mono">Design × Code</span><span class="mono">MMXXVI</span></div>
+                </div>
+                <span class="cover-corner tl" aria-hidden="true"></span>
+                <span class="cover-corner tr" aria-hidden="true"></span>
+                <span class="cover-corner bl" aria-hidden="true"></span>
+                <span class="cover-corner br" aria-hidden="true"></span>
+                <div class="cover-seal" aria-hidden="true"><span>S</span></div>
+              </div>
+            </div>
+
+            <div class="face back" data-page="1">
+              <div class="page inside-cover">
+                <div class="page-top"><span class="page-kicker">Ex libris</span><span class="page-num">i</span></div>
+                <h3 class="page-title">This book belongs to…</h3>
+                <p class="page-lede">…anyone curious enough to open it. Inside is a short tour of what I build, how I think, and the work I'd love to make next.</p>
+                <div class="belongs">
+                  <span class="mono">signed,</span>
+                  <span class="signature">Sahil</span>
+                </div>
+                <p class="page-small">Turn the page.</p>
+                <div class="page-foot mono">The Portfolio · 2026</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="leaf" data-leaf="1">
+            <div class="face front" data-page="2">
+              <div class="page">
+                <div class="page-top"><span class="page-kicker">Contents</span><span class="page-num">ii</span></div>
+                <h3 class="page-title">Chapter list</h3>
+                <ol class="contents-list">
+                  <li><button type="button" data-goto="3"><span class="c-num mono">01</span><span class="c-name">Hello again</span><span class="c-dots"></span><span class="c-pg mono">03</span></button></li>
+                  <li><button type="button" data-goto="4"><span class="c-num mono">02</span><span class="c-name">Selected work</span><span class="c-dots"></span><span class="c-pg mono">04</span></button></li>
+                  <li><button type="button" data-goto="8"><span class="c-num mono">03</span><span class="c-name">Experience</span><span class="c-dots"></span><span class="c-pg mono">08</span></button></li>
+                  <li><button type="button" data-goto="9"><span class="c-num mono">04</span><span class="c-name">Toolkit &amp; study</span><span class="c-dots"></span><span class="c-pg mono">09</span></button></li>
+                  <li><button type="button" data-goto="10"><span class="c-num mono">05</span><span class="c-name">Say hello</span><span class="c-dots"></span><span class="c-pg mono">10</span></button></li>
+                  <li><button type="button" data-goto="12"><span class="c-num mono">—</span><span class="c-name">Colophon</span><span class="c-dots"></span><span class="c-pg mono">12</span></button></li>
+                </ol>
+                <p class="page-note">Every page is real HTML — no pixels were harmed.</p>
+              </div>
+            </div>
+            <div class="face back" data-page="3">
+              <div class="page">
+                <div class="page-top"><span class="page-kicker">01 · Hello again</span><span class="page-num">03</span></div>
+                <h3 class="page-title">Designer's eye,<br>engineer's hands.</h3>
+                <p class="dropcap">I'm Sahil, a creative developer based in Bengaluru. For five years I've been making interfaces that feel as good as they look — from the first Figma frame to the last easing curve in production.</p>
+                <p>I believe the best digital objects borrow from physical ones: a little weight, a little texture, a page that turns because your hand told it to.</p>
+                <div class="mini-stats">
+                  <div><strong>5</strong><span>years</span></div>
+                  <div><strong>24</strong><span>projects</span></div>
+                  <div><strong>12</strong><span>clients</span></div>
+                </div>
+                <div class="page-sign">
+                  <span class="signature">Sahil</span>
+                  <span class="mono">written by hand, always</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="leaf" data-leaf="2">
+            <div class="face front" data-page="4">
+              <div class="page project-page">
+                <div class="page-top"><span class="page-kicker">Selected work · 01</span><span class="page-num">04</span></div>
+                <div class="page-art" aria-hidden="true">
+                  <svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice"><rect width="300" height="150" fill="#E1EBE7"/><circle cx="230" cy="46" r="40" fill="#C6D9D7"/><g stroke="#2F5A50" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M90 140c0-38 12-64 34-80"/><path d="M104 108c-14-4-20-16-19-30 14 3 21 13 19 30z" fill="#4B7A6B" stroke="none"/><path d="M114 84c-2-15 4-26 16-31 2 15-4 26-16 31z" fill="#3C675C" stroke="none"/></g><rect x="80" y="132" width="46" height="20" rx="6" fill="#B98A6A"/></svg>
+                </div>
+                <div class="project-line"><span class="mono">2025 · Product design</span><span class="mono">01 / 04</span></div>
+                <h4 class="page-title">Fern</h4>
+                <p>A plant-care companion that turns watering into a quiet ritual. Personalised schedules, a “sick plant” diagnosis camera, and a gentle streak that never scolds.</p>
+                <div class="chips"><span>Figma</span><span>React</span><span>Framer Motion</span></div>
+                <p class="page-result"><b>Result</b> 40k plants kept alive in year one · 4.8 on the App Store</p>
+              </div>
+            </div>
+            <div class="face back" data-page="5">
+              <div class="page project-page">
+                <div class="page-top"><span class="page-kicker">Selected work · 02</span><span class="page-num">05</span></div>
+                <div class="page-art" aria-hidden="true">
+                  <svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice"><rect width="300" height="150" fill="#E7E9F1"/><circle cx="86" cy="46" r="34" fill="#C3C9DE"/><g fill="#4C5A78"><rect x="196" y="58" width="9" height="56" rx="3"/><rect x="210" y="52" width="9" height="62" rx="3"/><rect x="224" y="62" width="9" height="52" rx="3"/></g><g stroke="#7C88A4" stroke-width="1.6" fill="none"><path d="M0 118h300M0 130h300M0 142h300"/></g><path d="M40 110c22-16 42-16 64 0v30c-22-16-42-16-64 0z" fill="#FAF4E5"/><path d="M108 110c22-16 42-16 64 0v30c-22-16-42-16-64 0z" fill="#F4F1F7"/></svg>
+                </div>
+                <div class="project-line"><span class="mono">2024 · Creative dev</span><span class="mono">02 / 04</span></div>
+                <h4 class="page-title">Lo-fi Library</h4>
+                <p>A generative reading room that pairs ambient soundscapes with public-domain texts. Sound is composed in-browser and never repeats the same evening twice.</p>
+                <div class="chips"><span>Web Audio</span><span>Canvas</span><span>TypeScript</span></div>
+                <p class="page-result"><b>Result</b> 11-minute average session · featured on Product Hunt</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="leaf" data-leaf="3">
+            <div class="face front" data-page="6">
+              <div class="page project-page">
+                <div class="page-top"><span class="page-kicker">Selected work · 03</span><span class="page-num">06</span></div>
+                <div class="page-art" aria-hidden="true">
+                  <svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice"><rect width="300" height="150" fill="#DEEAEE"/><path d="M0 104c40-18 80-18 120 0s80 18 120 0 60-10 60-10v56H0Z" fill="#A9C9D4"/><rect x="46" y="28" width="110" height="62" rx="9" fill="#FAF4E5"/><g fill="#2F5560"><rect x="58" y="64" width="11" height="14" rx="3"/><rect x="76" y="54" width="11" height="24" rx="3"/><rect x="94" y="44" width="11" height="34" rx="3"/><rect x="112" y="58" width="11" height="20" rx="3"/><rect x="130" y="38" width="11" height="40" rx="3"/></g><circle cx="238" cy="42" r="24" fill="#B98A6A"/></svg>
+                </div>
+                <div class="project-line"><span class="mono">2024 · Design system</span><span class="mono">03 / 04</span></div>
+                <h4 class="page-title">Tidewave</h4>
+                <p>Analytics for small creative studios, rebuilt around one human question: how did this week actually feel? Charts that read like weather, not homework.</p>
+                <div class="chips"><span>Vue</span><span>D3</span><span>Design tokens</span></div>
+                <p class="page-result"><b>Result</b> 38% lift in weekly return visits</p>
+              </div>
+            </div>
+            <div class="face back" data-page="7">
+              <div class="page project-page">
+                <div class="page-top"><span class="page-kicker">Selected work · 04</span><span class="page-num">07</span></div>
+                <div class="page-art" aria-hidden="true">
+                  <svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice"><rect width="300" height="150" fill="#F0E7D8"/><circle cx="56" cy="120" r="48" fill="#E3C9A8"/><path d="M186 30l62 30-74 17 12-47z" fill="#B98A6A"/><path d="M186 30l-8 49 20-19 4-26z" fill="#A0704F"/><path d="M74 60c30-14 66-6 88 16" fill="none" stroke="#B08D6E" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2 9"/></svg>
+                </div>
+                <div class="project-line"><span class="mono">2023 · Interaction</span><span class="mono">04 / 04</span></div>
+                <h4 class="page-title">Paper Planes</h4>
+                <p>A storytelling toy for kids: every sentence you write folds into a paper plane you can throw with the mouse. Built with two parents and one very opinionated seven-year-old.</p>
+                <div class="chips"><span>WebGL</span><span>Speech</span><span>Play</span></div>
+                <p class="page-result"><b>Result</b> Used in 60+ classrooms · 2023 Webby honoree</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="leaf" data-leaf="4">
+            <div class="face front" data-page="8">
+              <div class="page">
+                <div class="page-top"><span class="page-kicker">03 · Experience</span><span class="page-num">08</span></div>
+                <h3 class="page-title">Where I've<br>been building.</h3>
+                <ol class="timeline">
+                  <li>
+                    <span class="tl-dot"></span>
+                    <div class="tl-when mono">2023 — now</div>
+                    <div class="tl-body">
+                      <strong>Senior Front-end Developer</strong>
+                      <span class="tl-org">Studio Lumen · Bengaluru</span>
+                      <p>Lead interface engineer on three product launches. Built the studio's motion system and mentored two juniors.</p>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="tl-dot"></span>
+                    <div class="tl-when mono">2021 — 23</div>
+                    <div class="tl-body">
+                      <strong>UI Developer</strong>
+                      <span class="tl-org">Northstar Labs · Remote</span>
+                      <p>Design systems for fintech. Cut component build time by half with a token pipeline and better docs.</p>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="tl-dot"></span>
+                    <div class="tl-when mono">2020 — 21</div>
+                    <div class="tl-body">
+                      <strong>Freelance designer &amp; developer</strong>
+                      <span class="tl-org">Independent</span>
+                      <p>Twelve small brands, one rule: make it feel handmade.</p>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+            </div>
+            <div class="face back" data-page="9">
+              <div class="page">
+                <div class="page-top"><span class="page-kicker">04 · Toolkit</span><span class="page-num">09</span></div>
+                <h3 class="page-title">What I work<br>with.</h3>
+                <p class="page-small muted">Day-to-day tools, sorted by how often they're actually open.</p>
+                <div class="skill-groups">
+                  <div class="skill-group"><span class="mono">Language</span><div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>TypeScript</span></div></div>
+                  <div class="skill-group"><span class="mono">Build</span><div class="chips"><span>React</span><span>Vue</span><span>Vite</span><span>Astro</span></div></div>
+                  <div class="skill-group"><span class="mono">Move</span><div class="chips"><span>GSAP</span><span>Three.js</span><span>Canvas</span><span>Lottie</span></div></div>
+                  <div class="skill-group"><span class="mono">Design</span><div class="chips"><span>Figma</span><span>Blender</span><span>After Effects</span></div></div>
+                </div>
+                <div class="study">
+                  <span class="mono">Study</span>
+                  <p><strong>B.Tech, Computer Science</strong><br>2020 · First class honours</p>
+                  <p class="page-small muted">Currently learning creative coding in Rust, and how to fold a paper plane that actually flies.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="leaf" data-leaf="5">
+            <div class="face front" data-page="10">
+              <div class="page contact-page">
+                <div class="page-top"><span class="page-kicker">05 · Say hello</span><span class="page-num">10</span></div>
+                <h3 class="page-title">Let's make<br>something good.</h3>
+                <p>I'm taking on a small number of projects for 2026 — product sites, design systems, and playful experiments with a real brief.</p>
+                <a class="page-mail" href="mailto:sahilgosavi2004@gmail.com">sahilgosavi2004@gmail.com</a>
+                <div class="page-links">
+                  <a href="https://github.com/Sahil270904" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">GitHub <span>↗</span></a>
+                  <a href="#" aria-label="LinkedIn profile">LinkedIn <span>↗</span></a>
+                  <a href="#" aria-label="Dribbble profile">Dribbble <span>↗</span></a>
+                </div>
+                <div class="page-avail"><span class="pulse light"></span> Available from February 2026</div>
+              </div>
+            </div>
+            <div class="face back" data-page="11">
+              <div class="page">
+                <div class="page-top"><span class="page-kicker">Extras</span><span class="page-num">11</span></div>
+                <h3 class="page-title">Notes from the<br>reader.</h3>
+                <p class="page-small muted">A page for your own thoughts — the things you'd ask, the project we'd make.</p>
+                <div class="notes-lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                <div class="notes-pencil" aria-hidden="true">
+                  <svg viewBox="0 0 60 60"><path d="M14 46l26-26 6 6-26 26-8 2z" fill="#E4C188" stroke="#28453B" stroke-width="1.4" stroke-linejoin="round"/><path d="M40 20l6 6" stroke="#28453B" stroke-width="1.4"/><path d="M12 48l4-1-3-3z" fill="#28453B"/></svg>
+                </div>
+                <p class="page-small notes-hint">or just email me — I read everything.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="leaf" data-leaf="6">
+            <div class="face front" data-page="12">
+              <div class="page">
+                <div class="page-top"><span class="page-kicker">Colophon</span><span class="page-num">12</span></div>
+                <h3 class="page-title">Thanks for<br>reading.</h3>
+                <p>This book is hand-built with plain HTML, CSS and a little JavaScript. The type is Fraunces and Instrument Sans; the texture is real noise, drawn in the browser.</p>
+                <blockquote>“Good design is as little design as possible — but the little part takes all day.”</blockquote>
+                <div class="colophon-meta"><span class="mono">Set in Bengaluru</span><span class="mono">MMXXVI</span></div>
+                <div class="monogram" aria-hidden="true">
+                  <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="currentColor" stroke-width="1"/><path d="M22 50c10 0 10-20 18-20s9 9 9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="23" cy="29" r="2.4" fill="currentColor"/></svg>
+                </div>
+              </div>
+            </div>
+            <div class="face back cover-face back-cover" data-page="13">
+              <div class="cover">
+                <div class="cover-frame">
+                  <div class="cover-top"><span class="mono">Fin</span><span class="mono">Vol. 01</span></div>
+                  <div class="back-quote">“Make it work.<br>Then make it<br><em>feel</em>.”</div>
+                  <div class="cover-art small" aria-hidden="true">
+                    <svg viewBox="0 0 200 90">
+                      <circle cx="100" cy="26" r="14" fill="none" stroke="#E3CB93" stroke-width="1.1"/>
+                      <circle cx="100" cy="26" r="9" fill="#E3CB93" opacity=".14"/>
+                      <g fill="#E3CB93" opacity=".65"><circle cx="44" cy="18" r="1.1"/><circle cx="156" cy="22" r="1.1"/><circle cx="128" cy="46" r=".9"/><circle cx="64" cy="48" r=".9"/></g>
+                      <g fill="#12302E" stroke="#E3CB93" stroke-width=".9" stroke-linejoin="round">
+                        <path d="M28 74l10-20 10 20z"/><path d="M152 74l10-20 10 20z"/>
+                      </g>
+                      <path d="M0 66c30-9 54-5 82 3s54 6 78 0 30-4 40-2" fill="none" stroke="#E3CB93" stroke-width="1" opacity=".45"/>
+                    </svg>
+                  </div>
+                  <div class="cover-foot"><span class="mono">Sahil</span><span class="mono">sahilgosavi2004@gmail.com</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="book-spine" aria-hidden="true"></div>
+          <div class="book-ribbon" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="book-ui">
+        <button class="book-open" id="openBtn" type="button">
+          <span class="open-icon" aria-hidden="true">✦</span>
+          <span class="open-text">Open the book</span>
+        </button>
+
+        <div class="book-nav" data-hidden="true">
+          <button class="nav-round" id="prevBtn" type="button" aria-label="Previous page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="book-status">
+            <span id="pageLabel" aria-live="polite">Cover</span>
+            <span class="status-track" aria-hidden="true"><i id="statusFill"></i></span>
+          </div>
+          <button class="nav-round" id="nextBtn" type="button" aria-label="Next page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <button class="book-reset" id="resetBtn" type="button" data-hidden="true">Close book</button>
+      </div>
+
+      <p class="book-hint" id="bookHint">Click the cover, or use the arrow keys. Swipe on touch.</p>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="contact-inner">
+      <span class="kicker">Say hello</span>
+      <h2 class="contact-title reveal">Let's make something<br><em>quietly</em> wonderful.</h2>
+      <p class="contact-sub reveal">Freelance, full-time, or a good conversation — my inbox is open and my kettle is on.</p>
+      <a class="contact-mail reveal" href="mailto:sahilgosavi2004@gmail.com" data-magnet>
+        <span>sahilgosavi2004@gmail.com</span>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 24L24 8M11 8h13v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div class="contact-links reveal">
+        <a href="https://github.com/Sahil270904" target="_blank" rel="noopener noreferrer" data-magnet>GitHub</a>
+        <a href="#" data-magnet>LinkedIn</a>
+        <a href="#" data-magnet>Dribbble</a>
+        <a href="resume.pdf" target="_blank" rel="noopener noreferrer" data-magnet>Resume</a>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span>© 2026 Sahil Gosavi — built by hand, one page at a time.</span>
+      <a href="#top" class="to-top" data-magnet>Back to top <span>↑</span></a>
+    </footer>
+  </section>
+</main>
+
+<noscript><div class="noscript">This page uses JavaScript for its 3D book and cursor effects. The rest of the content still works without it.</div></noscript>
+
+<script src="main.js" defer></script>
+<script src="book.js" defer></script>
+</body>
+</html>

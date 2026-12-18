@@ -19,3 +19,10 @@ Portfolio_Templates_sale/
 ├── book.js         # Additional interactive/book module logic
 ├── resume.pdf      # Downloadable resume file
 └── README.md       # Project documentation
+
+### How to add it to your repo
+1. Open your repository on GitHub and click on **`README.md`**[cite: 1].
+2. Click the **pencil icon** (Edit this file) on the right side of the README header[cite: 1].
+3. Paste the markdown above, then click **Commit changes...** twice to save.
+
+GitHub will automatically update your repository front page and trigger a quick background Pages refresh.
